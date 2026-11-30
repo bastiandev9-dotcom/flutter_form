@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../models/registration_data.dart';
 import '../theme/app_theme.dart';
 import '../widgets/custom_text_field.dart';
 import '../widgets/primary_button.dart';
+import 'registration_result_screen.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -74,16 +76,27 @@ class _RegisterScreenState extends State<RegisterScreen> {
     await Future<void>.delayed(const Duration(milliseconds: 1400));
     if (!mounted) return;
 
-    setState(() => _isSubmitting = false);
-    _showSnackBar('Pendaftaran berhasil! Selamat datang.');
+    final registration = RegistrationData(
+      name: _nameController.text.trim(),
+      email: _emailController.text.trim(),
+      registeredAt: DateTime.now(),
+    );
+
     _formKey.currentState?.reset();
     setState(() {
+      _isSubmitting = false;
       _nameController.clear();
       _emailController.clear();
       _passwordController.clear();
       _confirmController.clear();
       _acceptedTerms = false;
     });
+
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => RegistrationResultScreen(data: registration),
+      ),
+    );
   }
 
   void _showSnackBar(String message, {bool isError = false}) {

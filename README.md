@@ -12,7 +12,9 @@ Aplikasi form pendaftaran (registrasi) menggunakan Flutter dengan tema **Noir El
   - Konfirmasi kata sandi harus sama
 - Toggle tampil/sembunyikan kata sandi
 - Centang persyaratan sebelum submit
-- Tombol submit dengan loading state dan SnackBar feedback
+- Tombol submit dengan loading state
+- Halaman hasil pendaftaran berisi ringkasan data (nama, email, sandi tersamarkan, waktu pendaftaran)
+- Tombol **Daftar Lagi** untuk kembali ke formulir kosong
 - Layout responsif dengan lebar maksimum 440px, aman untuk keyboard
 
 ## Tema Noir Elegance
@@ -45,14 +47,17 @@ flutter test
 
 ```
 lib/
-├── main.dart                    # Entry point, MaterialApp + tema dark
+├── main.dart                        # Entry point, MaterialApp + tema dark
+├── models/
+│   └── registration_data.dart       # Model data pendaftaran
 ├── screens/
-│   └── register_screen.dart     # Halaman form registrasi
+│   ├── register_screen.dart         # Halaman form registrasi
+│   └── registration_result_screen.dart  # Halaman hasil + ringkasan data
 ├── theme/
-│   └── app_theme.dart           # Palet warna, typography, ThemeData
+│   └── app_theme.dart               # Palet warna, typography, ThemeData
 └── widgets/
-    ├── custom_text_field.dart   # TextField dengan glow fokus
-    └── primary_button.dart      # Tombol gradient + loading state
+    ├── custom_text_field.dart       # TextField dengan glow fokus
+    └── primary_button.dart          # Tombol gradient + loading state
 ```
 
 ## Platform

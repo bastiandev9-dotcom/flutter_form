@@ -66,7 +66,9 @@ void main() {
     await tester.pumpAndSettle();
   });
 
-  testWidgets('Submit berhasil dengan data valid', (WidgetTester tester) async {
+  testWidgets('Submit berhasil menampilkan halaman hasil', (
+    WidgetTester tester,
+  ) async {
     await _pumpApp(tester);
 
     await tester.enterText(find.byType(TextFormField).at(0), 'Budi Santoso');
@@ -87,9 +89,16 @@ void main() {
     await tester.pump(const Duration(milliseconds: 1600));
     await tester.pumpAndSettle();
 
-    expect(find.text('Pendaftaran berhasil! Selamat datang.'), findsOneWidget);
+    expect(find.text('Pendaftaran Berhasil'), findsOneWidget);
+    expect(find.text('Budi Santoso'), findsOneWidget);
+    expect(find.text('budi@example.com'), findsOneWidget);
+    expect(find.text('••••••••'), findsOneWidget);
 
-    await tester.pump(const Duration(seconds: 5));
+    await tester.tap(find.text('Daftar Lagi'));
     await tester.pumpAndSettle();
+
+    expect(find.text('Buat Akun'), findsOneWidget);
+    expect(find.text('Pendaftaran Berhasil'), findsNothing);
+    expect(find.text('Budi Santoso'), findsNothing);
   });
 }
